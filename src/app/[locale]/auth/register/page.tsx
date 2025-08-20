@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { PageBackground } from '@/components/common/PageBackground'
 import { AlertCircle, Loader2, UserPlus, Eye, EyeOff, CheckCircle } from 'lucide-react'
 import Link from 'next/link'
+import { authApi } from '@/lib/api-client'
 
 export default function RegisterPage({ params: { locale } }: { params: { locale: string } }) {
   const router = useRouter()
@@ -38,30 +39,15 @@ export default function RegisterPage({ params: { locale } }: { params: { locale:
     }
 
     try {
-      const response = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          displayName: formData.displayName,
-          email: formData.email,
-          password: formData.password
-        }),
-      })
-
-      if (response.ok) {
-        setSuccess(true)
-        // 注册成功，3秒后跳转到登录页面
-        setTimeout(() => {
-          router.push(`/${locale}/auth/login`)
-        }, 3000)
-      } else {
-        const errorData = await response.text()
-        setError(errorData || (isZh ? '注册失败' : 'Registration failed'))
-      }
-    } catch (error) {
-      setError(isZh ? '注册过程中出现错误' : 'Error during registration')
+      await authApi.register(formData.displayName, formData.email, formData.password)
+      setSuccess(true)
+      // 注册成功，3秒后跳转到登录页面
+      setTimeout(() => {
+        router.push(`/${locale}/auth/login`)
+      }, 3000)
+    } catch (error: any) {
+      const errorMessage = error.message || (isZh ? '注册失败' : 'Registration failed')
+      setError(errorMessage)
     } finally {
       setIsLoading(false)
     }

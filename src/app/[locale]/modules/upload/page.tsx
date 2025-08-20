@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageBackground } from '@/components/common/PageBackground'
 import { useDropzone } from 'react-dropzone'
 import { Upload, FileText, CheckCircle, AlertCircle, Loader2, X } from 'lucide-react'
+import { moduleApi } from '@/lib/api-client'
 
 interface ModuleToml {
   name: string
@@ -77,29 +78,12 @@ export default function UploadPage({ params: { locale } }: { params: { locale: s
     setValidation(null)
     
     try {
-      const formData = new FormData()
-      formData.append('file', file)
-      
-      const response = await fetch('/api/modules/validate', {
-        method: 'POST',
-        body: formData
-      })
-      
-      if (response.ok) {
-        const result = await response.json()
-        setValidation(result)
-      } else {
-        const error = await response.text()
-        setValidation({
-          isValid: false,
-          errors: [error || (isZh ? '验证失败' : 'Validation failed')],
-          warnings: []
-        })
-      }
-    } catch (error) {
+      const result = await moduleApi.validateModule(file)
+      setValidation(result)
+    } catch (error: any) {
       setValidation({
         isValid: false,
-        errors: [isZh ? '验证过程中出现错误' : 'Error during validation'],
+        errors: [error.message || (isZh ? '验证失败' : 'Validation failed')],
         warnings: []
       })
     } finally {
@@ -114,32 +98,13 @@ export default function UploadPage({ params: { locale } }: { params: { locale: s
     setUploadResult(null)
     
     try {
-      const formDataToSend = new FormData()
-      formDataToSend.append('file', uploadedFile)
-      formDataToSend.append('changelog', formData.changelog)
-      formDataToSend.append('tags', formData.tags)
-      formDataToSend.append('isPrerelease', formData.isPrerelease.toString())
-      
-      const response = await fetch('/api/modules', {
-        method: 'POST',
-        body: formDataToSend
-      })
-      
-      if (response.ok) {
-        const result = await response.json()
-        setUploadResult(result)
-        clearFile()
-      } else {
-        const error = await response.text()
-        setUploadResult({
-          success: false,
-          error: error || (isZh ? '上传失败' : 'Upload failed')
-        })
-      }
-    } catch (error) {
+      const result = await moduleApi.uploadModule(uploadedFile, formData)
+      setUploadResult({ success: true, ...result })
+      clearFile()
+    } catch (error: any) {
       setUploadResult({
         success: false,
-        error: isZh ? '上传过程中出现错误' : 'Error during upload'
+        error: error.message || (isZh ? '上传失败' : 'Upload failed')
       })
     } finally {
       setIsUploading(false)

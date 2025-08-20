@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl'
 import { formatDate, formatFileSize } from '@/lib/utils'
 import { Download, CheckCircle, Calendar, FileText, Search, Filter, Loader2 } from 'lucide-react'
 import { PageBackground } from '@/components/common/PageBackground'
+import { releaseApi } from '@/lib/api-client'
 
 interface Release {
   id: string
@@ -38,11 +39,8 @@ export default function DownloadPage({ params: { locale } }: { params: { locale:
   const fetchReleases = async () => {
     setLoading(true)
     try {
-      const response = await fetch('/api/releases?pageSize=50')
-      if (response.ok) {
-        const data = await response.json()
-        setReleases(data.releases || [])
-      }
+      const data = await releaseApi.getReleases({ pageSize: 50 })
+      setReleases(data.releases || [])
     } catch (error) {
       console.error('Failed to fetch releases:', error)
     } finally {

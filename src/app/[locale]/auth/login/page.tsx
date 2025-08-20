@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { PageBackground } from '@/components/common/PageBackground'
 import { AlertCircle, Loader2, LogIn, Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
+import { authApi } from '@/lib/api-client'
 
 export default function LoginPage({ params: { locale } }: { params: { locale: string } }) {
   const router = useRouter()
@@ -27,11 +28,9 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const response = await fetch('/api/auth/me')
-        if (response.ok) {
-          // 用户已登录，直接重定向
-          router.push(redirectPath)
-        }
+        await authApi.getCurrentUser()
+        // 用户已登录，直接重定向
+        router.push(redirectPath)
       } catch (error) {
         // 忽略错误，继续显示登录页面
       }
@@ -45,24 +44,12 @@ export default function LoginPage({ params: { locale } }: { params: { locale: st
     setError('')
 
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      })
-
-      if (response.ok) {
-        const result = await response.json()
-        // 登录成功，重定向到目标页面
-        router.push(redirectPath)
-      } else {
-        const errorData = await response.text()
-        setError(errorData || (isZh ? '登录失败' : 'Login failed'))
-      }
-    } catch (error) {
-      setError(isZh ? '登录过程中出现错误' : 'Error during login')
+      await authApi.login(formData.email, formData.password)
+      // 登录成功，重定向到目标页面
+      router.push(redirectPath)
+    } catch (error: any) {
+      const errorMessage = error.message || (isZh ? '登录失败' : 'Login failed')
+      setError(errorMessage)
     } finally {
       setIsLoading(false)
     }
