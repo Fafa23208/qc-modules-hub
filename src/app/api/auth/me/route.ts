@@ -1,0 +1,31 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { AuthService } from '@/lib/auth'
+
+export async function GET(request: NextRequest) {
+  try {
+    const token = AuthService.extractTokenFromRequest(request)
+    
+    if (!token) {
+      return NextResponse.json(
+        { error: 'No token provided' },
+        { status: 401 }
+      )
+    }
+
+    const user = await AuthService.getCurrentUser(token)
+    
+    if (!user) {
+      return NextResponse.json(
+        { error: 'Invalid token' },
+        { status: 401 }
+      )
+    }
+
+    return NextResponse.json({ user })
+  } catch (error) {
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}

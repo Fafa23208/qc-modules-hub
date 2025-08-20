@@ -1,0 +1,148 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MAINTAINER
+  CONTRIBUTOR
+  VIEWER
+}
+
+enum ModuleKind {
+  BACKEND
+  ANALYSER
+}
+
+enum ReleaseChannel {
+  STABLE
+  PRE
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  displayName  String?  @map("display_name")
+  role         Role     @default(VIEWER)
+  banned       Boolean  @default(false)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  modules           Module[]
+  reviewedVersions  ModuleVersion[] @relation("ReviewedBy")
+  reviews           Review[]
+  
+  @@map("users")
+}
+
+model Module {
+  id                String     @id @default(uuid())
+  kind              ModuleKind
+  name              String
+  slug              String     @unique
+  shortDesc         String?    @map("short_desc") @db.Text
+  readmeMd          String?    @map("readme_md") @db.Text
+  license           String     @default("MIT")
+  tags              String[]
+  language          String?
+  supportedEngines  String[]   @map("supported_engines")
+  minQcVersion      String?    @map("min_qc_version")
+  ownerId           String     @map("owner_id")
+  totalDownloads    Int        @default(0) @map("total_downloads")
+  avgRating         Float      @default(0) @map("avg_rating")
+  isPublic          Boolean    @default(false) @map("is_public")
+  createdAt         DateTime   @default(now()) @map("created_at")
+  updatedAt         DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  owner     User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  versions  ModuleVersion[]
+  reviews   Review[]
+
+  @@unique([kind, name])
+  @@map("modules")
+}
+
+model ModuleVersion {
+  id           String    @id @default(uuid())
+  moduleId     String    @map("module_id")
+  version      String
+  changelogMd  String?   @map("changelog_md") @db.Text
+  fileUrl      String?   @map("file_url")
+  fileSize     Int?      @map("file_size")
+  sha256       String?
+  isApproved   Boolean   @default(false) @map("is_approved")
+  reviewerId   String?   @map("reviewer_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  publishedAt  DateTime? @map("published_at")
+
+  // Relations
+  module    Module      @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  reviewer  User?       @relation("ReviewedBy", fields: [reviewerId], references: [id])
+  files     ModuleFile[]
+
+  @@unique([moduleId, version])
+  @@map("module_versions")
+}
+
+model ModuleFile {
+  id              String @id @default(uuid())
+  moduleVersionId String @map("module_version_id")
+  path            String
+  size            Int
+  isEntrypoint    Boolean @default(false) @map("is_entrypoint")
+
+  // Relations
+  moduleVersion ModuleVersion @relation(fields: [moduleVersionId], references: [id], onDelete: Cascade)
+
+  @@map("module_files")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  moduleId  String   @map("module_id")
+  userId    String   @map("user_id")
+  rating    Int      // 1-5
+  comment   String?  @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Relations
+  module Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([moduleId, userId])
+  @@map("reviews")
+}
+
+model Release {
+  id          String         @id @default(uuid())
+  version     String         @unique
+  date        DateTime
+  changelogMd String?        @map("changelog_md") @db.Text
+  artifacts   Json           // Array of {name, url, sha256, size}
+  channel     ReleaseChannel @default(STABLE)
+  createdAt   DateTime       @default(now()) @map("created_at")
+
+  @@map("releases")
+}
+
+model Contact {
+  id        String   @id @default(uuid())
+  email     String
+  subject   String
+  message   String   @db.Text
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contacts")
+}

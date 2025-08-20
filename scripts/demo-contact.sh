@@ -1,0 +1,48 @@
+#!/bin/bash
+
+echo "🎯 联系页面演示"
+echo "===================="
+
+echo "✅ 已完成的修改："
+echo "  1. 创建了完整的联系页面 (/contact)"
+echo "  2. 包含您提供的所有联系信息"
+echo "  3. 添加了联系表单功能"
+echo "  4. 更新了导航菜单为中文"
+echo "  5. 修改了页脚链接为中文"
+echo ""
+
+echo "📍 联系信息内容："
+echo "  - 地址: Hui Oi Chow Science Building, Department of Chemistry"
+echo "  - 学校: The University of Hong Kong, Pukfulam Road"
+echo "  - 办公室: HOC 409"
+echo "  - 实验室: HOC 411 / 319"
+echo "  - 邮箱: tenghao.wang@ccc.ox.ac.uk"
+echo "  - 电话: +852 3917 6074"
+echo "  - 传真: +852 2915 5176"
+echo ""
+
+echo "🌐 如何查看联系页面："
+echo "  1. 启动应用 (如果还没启动):"
+echo "     npm run dev"
+echo ""
+echo "  2. 访问联系页面:"
+echo "     http://localhost:3000/contact"
+echo ""
+echo "  3. 或者通过导航菜单点击 '联系' 链接"
+echo ""
+
+echo "📱 页面功能特性："
+echo "  ✓ 完整的联系信息显示"
+echo "  ✓ 交互式联系表单"
+echo "  ✓ 办公时间显示"
+echo "  ✓ 研究方向介绍"
+echo "  ✓ 快速链接到相关页面"
+echo "  ✓ 响应式移动端适配"
+echo ""
+
+echo "🔧 如果需要修改联系信息："
+echo "  编辑文件: src/app/contact/page.tsx"
+echo "  找到对应的HTML内容进行修改"
+
+echo ""
+echo "🎉 联系页面已完成并可以使用！"

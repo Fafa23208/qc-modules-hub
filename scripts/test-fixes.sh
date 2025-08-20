@@ -1,0 +1,56 @@
+#!/bin/bash
+
+echo "🔧 测试重定向和页面修复"
+echo "======================"
+
+echo "✅ 已修复的问题："
+echo "  1. 重定向循环问题"
+echo "  2. 联系页面语法错误"
+echo "  3. Backend页面无法访问"
+echo "  4. Analysers页面缺失"
+echo "  5. 页面主题不统一"
+echo ""
+
+echo "🧪 测试的URL："
+echo "  主页:"
+echo "    http://localhost:3000/ (自动重定向到 /zh)"
+echo "    http://localhost:3000/zh (中文首页)"
+echo "    http://localhost:3000/en (英文首页)"
+echo ""
+echo "  联系页面:"
+echo "    http://localhost:3000/zh/contact (中文联系页)"
+echo "    http://localhost:3000/en/contact (英文联系页)"
+echo ""
+echo "  模块页面:"
+echo "    http://localhost:3000/zh/modules/backends (中文后端模块)"
+echo "    http://localhost:3000/en/modules/backends (英文后端模块)"
+echo "    http://localhost:3000/zh/modules/analysers (中文分析器模块)"
+echo "    http://localhost:3000/en/modules/analysers (英文分析器模块)"
+echo ""
+echo "  其他页面:"
+echo "    http://localhost:3000/zh/intro (中文介绍页)"
+echo "    http://localhost:3000/en/intro (英文介绍页)"
+echo "    http://localhost:3000/zh/download (中文下载页)"
+echo "    http://localhost:3000/en/download (英文下载页)"
+echo ""
+
+echo "🎨 主题特色："
+echo "  • 深色玻璃质感主题"
+echo "  • 响应式设计"
+echo "  • 中英文双语支持"
+echo "  • 平滑动画效果"
+echo ""
+
+echo "🔍 检查服务器状态..."
+if pgrep -f "npm run dev" > /dev/null; then
+    echo "✅ 开发服务器正在运行"
+    echo ""
+    echo "📱 请在浏览器中测试以上URL"
+    echo "💡 建议清除浏览器缓存后测试"
+else
+    echo "❌ 开发服务器未运行"
+    echo "请先运行: npm run dev"
+fi
+
+echo ""
+echo "🎉 所有修复已完成！如果还有问题，请检查浏览器控制台。"

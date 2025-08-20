@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* QC Modules Hub - 科研平台设计令牌系统 */
+@layer base {
+  :root {
+    /* 背景色系 - 深灰蓝科研感 */
+    --bg-primary: #0B0F13;      /* 深灰蓝主背景 */
+    --bg-card: #0F141A;         /* 卡片背景 */
+    --bg-border: #1D2530;       /* 描边色 */
+    --bg-overlay: rgba(11, 15, 19, 0.7); /* 图片模式蒙层 */
+    
+    /* 文字色系 - 高对比度 */
+    --text-primary: #E6EDF3;    /* 主文字 */
+    --text-secondary: #9AA4B2;  /* 次文字 */
+    --text-muted: #6B7685;      /* 弱文字 */
+    
+    /* 品牌色系 - 青绿主导 */
+    --brand-primary: #00b4fb;   /* 蓝绿主色 */
+    --brand-secondary: #9061F9; /* 强调紫 */
+    
+    /* 状态色系 */
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+    
+    /* 组件规格 */
+    --radius-card: 1rem;        /* rounded-2xl */
+    --container-max: 1200px;    /* max-w-[1200px] */
+    --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Shadcn UI 兼容性变量 */
+    --background: 222 10% 7%;   /* 对应 #0B0F13 */
+    --foreground: 216 24% 92%;  /* 对应 #E6EDF3 */
+    --card: 220 15% 10%;        /* 对应 #0F141A */
+    --card-foreground: 216 24% 92%;
+    --popover: 220 15% 10%;
+    --popover-foreground: 216 24% 92%;
+    --primary: 162 78% 46%;     /* 对应 #20C997 */
+    --primary-foreground: 222 10% 7%;
+    --secondary: 216 12% 17%;   /* 对应 #1D2530 */
+    --secondary-foreground: 216 24% 92%;
+    --muted: 216 12% 17%;
+    --muted-foreground: 215 15% 70%;  /* 对应 #9AA4B2 */
+    --accent: 162 78% 46%;      /* 青绿色 */
+    --accent-foreground: 222 10% 7%;
+    --destructive: 0 84% 60%;   /* 对应 #EF4444 */
+    --destructive-foreground: 216 24% 92%;
+    --border: 216 12% 17%;      /* 对应 #1D2530 */
+    --input: 220 15% 10%;
+    --ring: 162 78% 46%;        /* 青绿色 */
+    --radius: 1rem;             /* rounded-2xl */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    /* 科研感深灰蓝背景 */
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
+  }
+  
+  /* 标题 - 高对比度，font-semibold */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 600; /* font-semibold */
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  
+  /* 正文 - leading-relaxed */
+  p, span, div {
+    color: var(--text-primary);
+    line-height: 1.7; /* leading-relaxed */
+  }
+  
+  /* 次要文字 */
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  
+  /* 弱文字 */
+  .text-muted {
+    color: var(--text-muted);
+  }
+  
+  /* 链接样式 - 使用品牌色 */
+  a {
+    color: var(--brand-primary);
+    transition: var(--transition);
+  }
+  
+  a:hover {
+    color: var(--brand-secondary);
+  }
+  
+  /* 滚动条样式 */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-200;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-400 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+}
+
+@layer components {
+  /* 科研感容器布局 */
+  .container-research {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-left: 1.5rem; /* px-6 */
+    padding-right: 1.5rem;
+  }
+  
+  @media (max-width: 640px) {
+    .container-research {
+      padding-left: 1rem; /* px-4 */
+      padding-right: 1rem;
+    }
+  }
+  
+  .section-padding {
+    padding-top: 4rem; /* py-16 */
+    padding-bottom: 4rem;
+  }
+  
+  @media (max-width: 640px) {
+    .section-padding {
+      padding-top: 2.5rem; /* py-10 */
+      padding-bottom: 2.5rem;
+    }
+  }
+  
+  /* 科研感卡片 - 圆角2xl，柔和阴影 */
+  .card-research {
+    background-color: var(--bg-card);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-card);
+    box-shadow: 
+      0 4px 16px rgba(0, 0, 0, 0.1),
+      0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+  }
+  
+  .card-research:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.15),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* 主按钮 - 品牌色 */
+  .btn-primary {
+    background-color: var(--brand-primary);
+    color: var(--bg-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .btn-primary:hover {
+    background-color: #1BA87A; /* 更深的青绿色 */
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(32, 201, 151, 0.3);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  /* 次按钮 - 描边 */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--bg-border);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--bg-card);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+  
+  /* 徽章系统 */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  
+  .badge-backend {
+    background-color: rgba(32, 201, 151, 0.1);
+    color: var(--brand-primary);
+    border: 1px solid rgba(32, 201, 151, 0.2);
+  }
+  
+  .badge-analyser {
+    background-color: rgba(144, 97, 249, 0.1);
+    color: var(--brand-secondary);
+    border: 1px solid rgba(144, 97, 249, 0.2);
+  }
+  
+  /* 顶部导航 - 固定悬浮，毛玻璃 */
+  .nav-research {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: rgba(11, 15, 19, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bg-border);
+    transition: var(--transition);
+  }
+  
+  /* 文本渐变 - 品牌色 */
+  .text-gradient-brand {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+  /* 便捷的背景模糊类 */
+  .bg-hero {
+    background-image: url('/hero-bg.jpg') !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+  
+  .bg-contact {
+    background-image: url('/contact-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  /* 新增：为不同页面提供背景选项 */
+  .bg-modules {
+    background-image: url('/modules-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-download {
+    background-image: url('/download-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-intro {
+    background-image: url('/intro-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-upload {
+    background-image: url('/upload-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  /* 通用背景设置类 */
+  .bg-custom {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  /* 亮黑纯色背景 */
+  .bg-dark-pure {
+    background-color: #0b0b0c;
+  }
+
+  .bg-dark-pure-alt {
+    background-color: #0f1012;
+  }
+  
+  /* 暗色遮罩 */
+  .overlay-dark {
+    position: relative;
+  }
+  
+  .overlay-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+  }
+  
+  .overlay-dark-strong {
+    position: relative;
+  }
+  
+  .overlay-dark-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1;
+  }
+  
+  /* 内容层确保在遮罩之上 */
+  .content-layer {
+    position: relative;
+    z-index: 10;
+  }
+  
+  /* Contact 页面磨砂玻璃卡片效果 */
+  .contact-glass-card {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-scale-in,
+  .animate-glow {
+    animation: none;
+  }
+  
+  .transition-all,
+  .transition-colors,
+  .transition-transform {
+    transition: none;
+  }
+}
+
+/* 毛玻璃效果降级支持 */
+@supports not (backdrop-filter: blur(12px)) {
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-sm,
+  [class*="backdrop-blur"] {
+    background-color: rgba(23, 23, 23, 0.95) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  
+  /* 通用降级样式 */
+  .glass-fallback {
+    background-color: rgba(23, 23, 23, 0.95) !important;
+  }
+  
+  /* Contact 页面磨砂玻璃卡片特殊处理 */
+  .contact-glass-card {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+  }
+}
+
+/* 视频相关样式 */
+@media (prefers-reduced-motion: reduce) {
+  video {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Header全局样式确保在所有页面可见 */
+header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+}
